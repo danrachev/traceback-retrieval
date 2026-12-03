@@ -1,0 +1,4 @@
+# Keep the dump, filtered collection, and indexes out of git; they are rebuilt locally.
+*
+!.gitignore
+!README.md
