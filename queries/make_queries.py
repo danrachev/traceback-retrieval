@@ -1,9 +1,10 @@
 """Regenerate queries.jsonl by running every buggy script in scripts/.
 
 Each script starts with a header of "# key: value" lines (id, group, description,
-narrative, optional run_flags). We run the script, capture its real traceback,
-replace our local folder with a fake student path, and save the traceback plus
-up to CONTEXT_LINES lines of user code ending at the failing line.
+narrative, filename, optional run_flags). We run the script, capture its real
+traceback, replace our local path with a fake student path ending in the header's
+filename, and save the traceback plus up to CONTEXT_LINES lines of user code ending
+at the failing line.
 
 Usage (from the repo root):  python queries/make_queries.py
 Tracebacks depend on the Python and pandas versions; both are recorded per query.
@@ -70,7 +71,9 @@ def main():
         flags = meta.get("run_flags", "").split()
         result = subprocess.run([sys.executable, *flags, str(script)],
                                 cwd=HERE, capture_output=True, text=True)
-        tb = result.stderr.strip().replace(str(HERE), FAKE_DIR)
+        # header file name instead of ours, which would hint at the cause
+        tb = result.stderr.strip().replace(str(script), f"{FAKE_DIR}/{meta['filename']}")
+        tb = tb.replace(str(HERE), FAKE_DIR)
         if "Traceback" not in tb:
             print(f"WARNING: {script.name} did not raise an error", file=sys.stderr)
         records.append({

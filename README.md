@@ -43,6 +43,7 @@ Copy an existing script in `queries/scripts/`, name it `qNN_short_name.py`, and 
 # group: E            (or "none" if the error message is not shared)
 # description: one line describing what the student was doing
 # narrative: the actual cause, then what earns grade 2 and grade 1
+# filename: name shown in the traceback; realistic, and no hint at the cause
 ```
 
 The script must actually raise the error. Then rerun `make_queries.py`.

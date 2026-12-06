@@ -2,6 +2,7 @@
 # group: A
 # description: A crawler helper returns None, and indexing its result fails.
 # narrative: get_links has no return statement, so it returns None. Grade 2: threads on functions that implicitly return None. Grade 1: this error from other sources of None.
+# filename: crawler.py
 import re
 
 def get_links(html):
