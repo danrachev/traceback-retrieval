@@ -1,0 +1,11 @@
+query_id,traceback,context
+Q1,partly,yes
+Q2,no,yes
+Q3,partly,partly
+Q4,partly,yes
+Q5,yes,yes
+Q6,yes,yes
+Q7,no,no
+Q8,no,partly
+Q9,yes,yes
+Q10,no,no

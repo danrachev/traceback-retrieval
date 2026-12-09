@@ -1,5 +1,3 @@
 # data/
 
-Local working files, ignored by git: the Stack Overflow dump (Posts.xml, PostLinks.xml), the filtered collection, and search indexes. Record the dump's download date here once you have it so others can rebuild the collection.
-
-Dump downloaded: (date)
+Local working files, ignored by git: the filtered collection, search indexes, duplicate links, and judging files. The source is ClickHouse's Parquet copy of the Stack Overflow data dump (April 2024 snapshot), streamed with DuckDB by `src/build_collection.py`, so the dump itself is never downloaded.

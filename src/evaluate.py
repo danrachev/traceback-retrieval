@@ -59,13 +59,16 @@ def permutation_test(a, b):
     return observed, count / B
 
 
-def print_table(title, scores, run_names, query_ids, shared):
+def print_table(title, scores, run_names, query_ids, shared, groups):
     print(f"{title:<14}" + "".join(f"{name:>14}" for name in run_names))
     for q in query_ids:
         print(f"{q:<14}" + "".join(f"{scores[name][q]:>14.3f}" for name in run_names))
     rows = [("mean", query_ids)]
     if shared:
         rows.append((f"shared ({len(shared)})", shared))
+    for g in sorted({groups[q] for q in shared}):
+        qs = [q for q in shared if groups[q] == g]
+        rows.append((f"group {g} ({len(qs)})", qs))
     for label, qs in rows:
         print(f"{label:<14}" + "".join(f"{sum(scores[name][q] for q in qs) / len(qs):>14.3f}" for name in run_names))
     print()
@@ -88,8 +91,8 @@ def main():
         prec[name] = {q: p5(run.get(q, []), qrels[q]) for q in query_ids}
 
     print(f"{len(query_ids)} judged queries, {len(shared)} in shared-error groups\n")
-    print_table("nDCG@10", ndcg, run_names, query_ids, shared)
-    print_table("P@5 (grade 2)", prec, run_names, query_ids, shared)
+    print_table("nDCG@10", ndcg, run_names, query_ids, shared, groups)
+    print_table("P@5 (grade 2)", prec, run_names, query_ids, shared, groups)
 
     print(f"paired permutation test on nDCG@10 (B = {B}, one-sided, seed {SEED})")
     for a, b in PAIRS:

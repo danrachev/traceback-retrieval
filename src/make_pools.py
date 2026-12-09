@@ -1,6 +1,7 @@
 # judging pools: top 10 from each run plus duplicate-link targets, written as a csv sheet to data/judging/
 # usage (from the repo root):  python src/make_pools.py
 import csv
+import json
 import random
 from pathlib import Path
 
@@ -14,6 +15,8 @@ LINKS_URL = "https://datasets-documentation.s3.eu-west-3.amazonaws.com/stackover
 RUNS = ["bm25_raw", "bm25_clean", "bm25_context", "dense_raw"]
 DEPTH = 10
 SHEET = DATA / "judging" / "judging_sheet.csv"
+JUDGE_QUERIES = DATA / "judging" / "queries_for_judges.md"
+QUERIES = ROOT / "queries" / "queries.jsonl"
 SEED = 42
 
 
@@ -68,6 +71,17 @@ def main():
         for query_id, t in rows:
             writer.writerow([query_id, t, f"https://stackoverflow.com/questions/{t}", titles[t], "", ""])
     print(f"total: {len(rows)} query-thread pairs, {len(all_ids)} unique threads -> {SHEET.relative_to(ROOT)}")
+
+    # queries to read next to the sheet
+    with JUDGE_QUERIES.open("w") as f:
+        f.write("# Queries for judges\n")
+        for line in QUERIES.open():
+            r = json.loads(line)
+            f.write(f"\n## {r['id']} (group {r['group'] or 'none'})\n\n")
+            f.write(f"Traceback:\n\n```\n{r['traceback']}\n```\n\n")
+            f.write(f"Context (user code up to the failing line):\n\n```\n{r['context']}\n```\n\n")
+            f.write(f"Narrative: {r['narrative']}\n")
+    print(f"query texts for judges -> {JUDGE_QUERIES.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

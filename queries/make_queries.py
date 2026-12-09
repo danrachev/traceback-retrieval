@@ -1,10 +1,14 @@
-"""Regenerate queries.jsonl by running every buggy script in scripts/.
+"""Update queries.jsonl from the buggy scripts in scripts/.
 
 Each script starts with a header of "# key: value" lines (id, group, description,
-narrative, filename, optional run_flags). We run the script, capture its real
-traceback, replace our local path with a fake student path ending in the header's
-filename, and save the traceback plus up to CONTEXT_LINES lines of user code ending
-at the failing line.
+narrative, filename, optional run_flags). For a new query we run the script, capture
+its real traceback, replace our local paths with a fake student path ending in the
+header's filename, and save the traceback plus up to CONTEXT_LINES lines of user code
+ending at the failing line.
+
+Queries already in queries.jsonl keep their traceback, context, and versions, so the
+runs and pools built from them don't change; only the header fields are refreshed.
+To regenerate one query, delete its line from queries.jsonl and rerun.
 
 Usage (from the repo root):  python queries/make_queries.py
 Tracebacks depend on the Python and pandas versions; both are recorded per query.
@@ -64,34 +68,46 @@ def pandas_version():
 
 def main():
     make_fixtures()
+    old = {}
+    if OUT.exists():
+        for line in OUT.open():
+            r = json.loads(line)
+            old[r["id"]] = r
     records = []
+    new = 0
     for script in sorted(SCRIPTS.glob("q*.py")):
         lines = script.read_text().splitlines()
         meta, body_start = read_header(lines)
-        flags = meta.get("run_flags", "").split()
-        result = subprocess.run([sys.executable, *flags, str(script)],
-                                cwd=HERE, capture_output=True, text=True)
-        # header file name instead of ours, which would hint at the cause
-        tb = result.stderr.strip().replace(str(script), f"{FAKE_DIR}/{meta['filename']}")
-        tb = tb.replace(str(HERE), FAKE_DIR)
-        if "Traceback" not in tb:
-            print(f"WARNING: {script.name} did not raise an error", file=sys.stderr)
-        records.append({
+        record = {
             "id": meta["id"],
             "group": None if meta.get("group") in (None, "none") else meta["group"],
             "description": meta["description"],
             "narrative": meta["narrative"],
             "script": f"queries/scripts/{script.name}",
-            "traceback": tb,
-            "context": context_for(result.stderr, script, lines, body_start),
-            "python": platform.python_version(),
-            "pandas": pandas_version(),
-        })
+        }
+        if meta["id"] in old:
+            for key in ("traceback", "context", "python", "pandas"):
+                record[key] = old[meta["id"]][key]
+        else:
+            flags = meta.get("run_flags", "").split()
+            result = subprocess.run([sys.executable, *flags, str(script)],
+                                    cwd=HERE, capture_output=True, text=True)
+            if result.returncode == 0:
+                print(f"WARNING: {script.name} did not raise an error", file=sys.stderr)
+            # header file name instead of ours, which would hint at the cause
+            tb = result.stderr.strip().replace(str(script), f"{FAKE_DIR}/{meta['filename']}")
+            tb = tb.replace(str(HERE.parent), FAKE_DIR).replace(str(Path.home()), "/Users/student")
+            record["traceback"] = tb
+            record["context"] = context_for(result.stderr, script, lines, body_start)
+            record["python"] = platform.python_version()
+            record["pandas"] = pandas_version()
+            new += 1
+        records.append(record)
     records.sort(key=lambda r: int(r["id"][1:]))
     with OUT.open("w") as f:
         for r in records:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
-    print(f"Wrote {len(records)} queries to {OUT.relative_to(HERE.parent)}")
+    print(f"Wrote {len(records)} queries ({new} new) to {OUT.relative_to(HERE.parent)}")
 
 
 if __name__ == "__main__":

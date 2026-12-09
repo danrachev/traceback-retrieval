@@ -6,4 +6,4 @@ Ranked results from each system in TREC run format, one file per system and quer
 query_id Q0 thread_id rank score run_name
 ```
 
-Suggested file names: `bm25_raw.run`, `bm25_clean.run`, `bm25_context.run`, `dense_raw.run`.
+`bm25_raw.run`, `bm25_clean.run`, and `bm25_context.run` come from `src/run_bm25.py`, and `dense_raw.run` from `src/run_dense.py`. Each has the top 100 threads per query.
