@@ -11,7 +11,7 @@ Relevance is graded:
 | Grade | Meaning |
 | --- | --- |
 | 2 | Addresses the query's actual cause and would help fix it |
-| 1 | Same error, different cause |
+| 1 | Same error, but no working fix for this cause |
 | 0 | Not relevant |
 
 ## Repository layout
@@ -38,7 +38,7 @@ Install the requirements with Python 3.13 (`pip install -r requirements.txt`), t
 5. `python src/run_bm25.py` writes `runs/bm25_raw.run`, `runs/bm25_clean.run`, and `runs/bm25_context.run`.
 6. `python src/run_dense.py` writes `runs/dense_raw.run`.
 7. `python src/make_pools.py` writes the judging sheet and the query texts for judges to `data/judging/`. The first time, it also downloads the duplicate links.
-8. Judging: each judge grades their own copy of the sheet (see `qrels/README.md`).
+8. Judging: each judge grades their own copy of the sheet, following `qrels/guidelines.md` (see `qrels/README.md` for the workflow).
 9. `python src/sheet_to_qrels.py <sheet.csv> <qrels file>`
 10. `python src/evaluate.py <qrels file>`
 11. `python src/agreement.py <qrels judge 1> <qrels judge 2>`

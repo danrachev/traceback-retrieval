@@ -1,7 +1,7 @@
 # id: Q1
 # group: A
 # description: A crawler helper returns None, and indexing its result fails.
-# narrative: get_links has no return statement, so it returns None. Grade 2: threads on functions that implicitly return None. Grade 1: this error from other sources of None.
+# narrative: get_links has no return statement, so it returns None. Grade 2: threads on a function the user wrote that has no return statement (or a path that doesn't return). Grade 1: this error from other sources of None, such as list.sort() or re.search() finding no match.
 # filename: crawler.py
 import re
 
