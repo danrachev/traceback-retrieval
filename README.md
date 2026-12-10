@@ -55,7 +55,7 @@ python queries/make_queries.py
 
 Queries already in `queries/queries.jsonl` keep their traceback and context, so existing runs and pools stay valid; only the header fields (group, description, narrative) are refreshed. To regenerate one query, delete its line from `queries.jsonl` and rerun. Daniel runs `make_queries.py` for all new queries so they share one environment.
 
-Tracebacks depend on the Python and pandas versions (ours: Python 3.13.5, pandas 2.3.3), and each query records both. Q9 needs pandas 2.0 or later to fail. Q10 runs with `-I -S` so that numpy is not found.
+Tracebacks depend on the Python and pandas versions (ours: Python 3.13.5, pandas 2.3.3), and each query records both. Q9 needs pandas 2.0 or later to fail. Q10 and Q36 run with `-I -S` so that numpy and sklearn are not found.
 
 ## Adding a query
 

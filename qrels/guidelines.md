@@ -18,7 +18,7 @@ The grade 1 and grade 2 lines in a narrative are examples. Any thread with the s
 
 ## Same error
 
-Same error means the same exception type and message, where only the specific values may differ: the byte and its position, the key, or the expected count. Python 2's wording of the same message also counts. For AttributeError and ModuleNotFoundError, the object, attribute, and module name must match exactly. Anything else, such as "not enough values to unpack" or "invalid continuation byte", is a different error.
+Same error means the same exception type and message, where only the specific values may differ: the byte and its position, the key, or the expected count. Python 2's wording of the same message also counts. Names in the message (variable, function, or argument names) may also differ, and older Python 3 wordings of the same error count too, such as "local variable 'total' referenced before assignment". For AttributeError and ModuleNotFoundError, the object, attribute, and module name must match exactly. Anything else, such as "not enough values to unpack" or "invalid continuation byte", is a different error.
 
 ## How to grade a thread
 
