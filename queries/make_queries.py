@@ -35,6 +35,11 @@ def make_fixtures():
     (FIXTURES / "sales.csv").write_text("date , region, amount\n2026-01-03,east,120\n")
     # Q8: semicolon-separated file
     (FIXTURES / "sales_eu.csv").write_text("date;region;amount\n2026-01-03;east;120\n")
+    # Q29: empty cache file
+    (FIXTURES / "cache.json").write_text("")
+    # Q30, Q31: small valid JSON files
+    (FIXTURES / "config.json").write_text('{"k1": 1.2, "b": 0.75}\n')
+    (FIXTURES / "results.json").write_text('{"fish": [3381, 12], "tank": [7]}\n')
 
 
 def read_header(lines):
