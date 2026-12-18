@@ -1,0 +1,16 @@
+40 judged queries, depth 5 pool keeps 742 of 1424 judged pairs
+
+nDCG@10          full pool     depth 5
+bm25_clean           0.633       0.533
+bm25_context         0.650       0.558
+bm25_raw             0.406       0.328
+dense_raw            0.487       0.419
+same system order: yes
+
+P@5 (grade 2)    full pool     depth 5
+bm25_clean           0.150       0.150
+bm25_context         0.255       0.255
+bm25_raw             0.110       0.110
+dense_raw            0.225       0.225
+same system order: yes
+

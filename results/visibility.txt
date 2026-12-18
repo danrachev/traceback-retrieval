@@ -1,0 +1,27 @@
+cause visible in the traceback
+nDCG@10        queries    bm25_clean  bm25_context      bm25_raw     dense_raw
+yes                 13         0.658         0.707         0.350         0.427
+partly              13         0.621         0.628         0.346         0.472
+no                  14         0.622         0.618         0.514         0.556
+
+P@5 (grade 2)  queries    bm25_clean  bm25_context      bm25_raw     dense_raw
+yes                 13         0.308         0.415         0.169         0.292
+partly              13         0.108         0.215         0.123         0.308
+no                  14         0.043         0.143         0.043         0.086
+
+cause visible in the context
+nDCG@10        queries    bm25_clean  bm25_context      bm25_raw     dense_raw
+yes                 30         0.630         0.685         0.384         0.448
+partly               6         0.703         0.624         0.531         0.580
+no                   4         0.550         0.424         0.387         0.643
+
+P@5 (grade 2)  queries    bm25_clean  bm25_context      bm25_raw     dense_raw
+yes                 30         0.180         0.313         0.140         0.260
+partly               6         0.000         0.033         0.033         0.067
+no                   4         0.150         0.150         0.000         0.200
+
+bm25_context vs bm25_clean on nDCG@10, by context visibility
+context         higher   equal   lower
+yes                 17       3      10
+partly               3       0       3
+no                   1       0       3

@@ -1,0 +1,154 @@
+19 of 40 queries where bm25_context is not higher than bm25_clean on nDCG@10
+
+Q5  group C  visible in traceback: yes, with context: yes
+  added terms: (none)
+  nDCG@10: bm25_clean 0.840, bm25_context 0.840
+  bm25_clean    67458085 (1)  72321133 (1)  69682366 (1)  74389603 (1)  58614445 (1)
+  bm25_context  67458085 (1)  72321133 (1)  69682366 (1)  74389603 (1)  58614445 (1)
+  bm25_raw      63615242 (0)  47658673 (0)  57067029 (0)  69955979 (2)  69682366 (1)
+  dense_raw     68427389 (1)  40337373 (1)  66846209 (1)  65689820 (1)  43946259 (0)
+
+Q7  group D  visible in traceback: no, with context: no
+  added terms: csv pandas value_counts read_csv
+  nDCG@10: bm25_clean 0.794, bm25_context 0.310
+  bm25_clean    61054944 (1)  75494958 (1)  67039337 (1)  77432279 (1)  59228109 (1)
+  bm25_context  48846417 (0)  62058408 (1)  46760008 (1)  67412147 (1)  72682462 (0)
+  bm25_raw      64300685 (1)  76211644 (1)  71597670 (1)  67321977 (1)  61468875 (1)
+  dense_raw     63797672 (1)  67251245 (1)  44385125 (1)  53158591 (1)  39443206 (1)
+
+Q8  group D  visible in traceback: no, with context: partly
+  added terms: csv pandas value_counts read_csv
+  nDCG@10: bm25_clean 0.683, bm25_context 0.337
+  bm25_clean    61054944 (1)  75494958 (1)  67039337 (1)  77432279 (1)  59228109 (1)
+  bm25_context  48846417 (0)  62058408 (1)  46760008 (1)  67412147 (1)  72682462 (0)
+  bm25_raw      64300685 (1)  76211644 (1)  71597670 (1)  67321977 (1)  61468875 (1)
+  dense_raw     63797672 (1)  67251245 (1)  53158591 (2)  44385125 (1)  39443206 (1)
+
+Q10  group none  visible in traceback: no, with context: no
+  added terms: numpy
+  nDCG@10: bm25_clean 0.531, bm25_context 0.489
+  bm25_clean    60496280 (2)  74906288 (0)  56400043 (1)  44058046 (0)  76678675 (2)
+  bm25_context  56400043 (1)  74906288 (0)  60496280 (2)  44058046 (0)  76678675 (2)
+  bm25_raw      44445524 (0)  63648100 (0)  76382296 (0)  52445406 (1)  54576393 (1)
+  dense_raw     33043644 (1)  63648100 (0)  48240195 (2)  59575113 (1)  13237522 (2)
+
+Q12  group E  visible in traceback: partly, with context: yes
+  added terms: split
+  nDCG@10: bm25_clean 0.692, bm25_context 0.654
+  bm25_clean    1098643 (2)  29592919 (1)  75441470 (1)  45003493 (1)  30717080 (1)
+  bm25_context  35007770 (2)  45003493 (1)  58636648 (1)  68356023 (1)  69503284 (1)
+  bm25_raw      76536455 (1)  26166533 (0)  58847191 (1)  54664102 (1)  29974380 (1)
+  dense_raw     63116294 (2)  74116279 (0)  64850756 (2)  23548700 (1)  58986506 (0)
+
+Q13  group E  visible in traceback: no, with context: partly
+  added terms: range len
+  nDCG@10: bm25_clean 0.666, bm25_context 0.476
+  bm25_clean    1098643 (1)  29592919 (1)  75441470 (1)  45003493 (1)  30717080 (1)
+  bm25_context  54981448 (1)  57649701 (0)  35007770 (1)  41372079 (0)  61658363 (1)
+  bm25_raw      46582030 (0)  58995910 (0)  59100348 (0)  57882904 (0)  40794878 (0)
+  dense_raw     53179389 (1)  68965787 (0)  35517360 (2)  65953838 (0)  43147475 (1)
+
+Q14  group F  visible in traceback: yes, with context: yes
+  added terms: split
+  nDCG@10: bm25_clean 0.488, bm25_context 0.198
+  bm25_clean    68188644 (1)  25878256 (1)  60737246 (1)  56322481 (1)  12016390 (1)
+  bm25_context  43261793 (0)  68188644 (1)  18513494 (0)  55530880 (0)  43048281 (0)
+  bm25_raw      43991403 (0)  60669317 (0)  9925673 (0)  55442366 (0)  49676466 (1)
+  dense_raw     23017288 (2)  59209004 (0)  43562724 (2)  69079059 (0)  30370752 (2)
+
+Q15  group F  visible in traceback: no, with context: partly
+  added terms: print enumerate split
+  nDCG@10: bm25_clean 0.819, bm25_context 0.257
+  bm25_clean    68188644 (1)  25878256 (1)  60737246 (1)  56322481 (1)  12016390 (1)
+  bm25_context  46484251 (0)  43261793 (0)  68188644 (1)  66720924 (0)  73393727 (0)
+  bm25_raw      36160614 (0)  9925673 (0)  53445651 (0)  23497140 (0)  42345324 (0)
+  dense_raw     51608626 (0)  67540383 (0)  37752828 (0)  76853621 (1)  65134013 (0)
+
+Q16  group F  visible in traceback: no, with context: yes
+  added terms: json print loads
+  nDCG@10: bm25_clean 0.546, bm25_context 0.481
+  bm25_clean    68188644 (1)  25878256 (1)  60737246 (1)  56322481 (1)  12016390 (1)
+  bm25_context  22258442 (0)  68188644 (1)  59816701 (0)  63063440 (2)  25878256 (1)
+  bm25_raw      9925673 (0)  36160614 (0)  53445651 (0)  75267582 (0)  18513494 (0)
+  dense_raw     69276976 (0)  49190879 (1)  72390706 (0)  67540383 (0)  75629915 (1)
+
+Q18  group G  visible in traceback: partly, with context: yes
+  added terms: csv DictReader
+  nDCG@10: bm25_clean 0.704, bm25_context 0.184
+  bm25_clean    63190204 (1)  57259518 (1)  69796377 (1)  75968680 (2)  52225721 (2)
+  bm25_context  25485681 (0)  55291547 (0)  53846331 (1)  15901814 (0)  30158419 (2)
+  bm25_raw      56165407 (0)  71008012 (0)  48600538 (0)  52602835 (0)  51759122 (0)
+  dense_raw     62290552 (2)  58090214 (1)  66284984 (2)  73284515 (1)  53524973 (2)
+
+Q21  group I  visible in traceback: yes, with context: yes
+  added terms: append items
+  nDCG@10: bm25_clean 0.631, bm25_context 0.505
+  bm25_clean    69809780 (2)  60204930 (2)  25882670 (0)  18935706 (0)  41193840 (2)
+  bm25_context  65652032 (1)  12715198 (2)  51938668 (1)  51325708 (1)  61841581 (2)
+  bm25_raw      41190341 (0)  41241786 (0)  75253152 (0)  68090140 (0)  51327782 (0)
+  dense_raw     29954520 (2)  60969839 (0)  47330281 (0)  48902830 (0)  65894940 (0)
+
+Q23  group J  visible in traceback: yes, with context: yes
+  added terms: len
+  nDCG@10: bm25_clean 0.640, bm25_context 0.538
+  bm25_clean    61831138 (1)  57381455 (1)  59927512 (1)  55914215 (1)  61319263 (1)
+  bm25_context  55914215 (1)  58442369 (1)  77061228 (1)  70141108 (0)  75486226 (1)
+  bm25_raw      65313469 (1)  23506381 (0)  46427635 (0)  54770446 (1)  67549438 (0)
+  dense_raw     5341794 (2)  73643387 (0)  48964844 (1)  42150750 (0)  77295245 (2)
+
+Q27  group L  visible in traceback: partly, with context: yes
+  added terms: add_results
+  nDCG@10: bm25_clean 0.666, bm25_context 0.666
+  bm25_clean    74412503 (2)  77931628 (1)  77404566 (1)  77011436 (1)  78158539 (2)
+  bm25_context  74412503 (2)  77931628 (1)  77404566 (1)  77011436 (1)  78158539 (2)
+  bm25_raw      38716945 (0)  74196335 (0)  41515471 (0)  69216430 (0)  17886994 (0)
+  dense_raw     855493 (2)  35978975 (1)  11715086 (1)  36720607 (2)  73202387 (1)
+
+Q28  group L  visible in traceback: partly, with context: yes
+  added terms: print score split
+  nDCG@10: bm25_clean 0.571, bm25_context 0.571
+  bm25_clean    74412503 (1)  77931628 (1)  77404566 (1)  77011436 (1)  78158539 (1)
+  bm25_context  74412503 (1)  74665130 (1)  78158539 (1)  77931628 (1)  77404566 (1)
+  bm25_raw      28347660 (0)  37230228 (0)  56844393 (0)  15163150 (0)  43773052 (0)
+  dense_raw     40335280 (2)  35978975 (2)  855493 (1)  11715086 (2)  36720607 (1)
+
+Q29  group M  visible in traceback: no, with context: no
+  added terms: json load open
+  nDCG@10: bm25_clean 0.793, bm25_context 0.730
+  bm25_clean    54213242 (1)  55509300 (2)  31959920 (1)  60110322 (1)  50500109 (1)
+  bm25_context  50500109 (1)  68402455 (1)  59202130 (1)  55628105 (2)  72584058 (1)
+  bm25_raw      56893874 (1)  58476090 (1)  62609690 (1)  64535406 (0)  38412248 (1)
+  dense_raw     65626704 (1)  66934104 (1)  7550056 (1)  73417450 (1)  48710403 (2)
+
+Q37  group none  visible in traceback: partly, with context: yes
+  added terms: print search get postings
+  nDCG@10: bm25_clean 0.493, bm25_context 0.373
+  bm25_clean    47731611 (1)  72937655 (0)  57569060 (1)  76466042 (0)  63682004 (1)
+  bm25_context  47731611 (1)  57569060 (1)  76466042 (0)  63682004 (1)  72937655 (0)
+  bm25_raw      47731611 (1)  12703678 (0)  64816608 (0)  76466042 (0)  53445651 (2)
+  dense_raw     74707465 (0)  67540383 (0)  38799483 (0)  73798727 (0)  37752828 (0)
+
+Q38  group none  visible in traceback: yes, with context: yes
+  added terms: pandas DataFrame
+  nDCG@10: bm25_clean 0.779, bm25_context 0.770
+  bm25_clean    74950875 (1)  65225283 (2)  75782126 (2)  70809477 (2)  73951245 (2)
+  bm25_context  74950875 (1)  75782126 (2)  65225283 (2)  70809477 (2)  44595389 (2)
+  bm25_raw      75782126 (2)  65225283 (2)  44595389 (2)  60270158 (1)  74254396 (1)
+  dense_raw     31084019 (2)  60178883 (2)  62374822 (2)  66357742 (1)  51756819 (2)
+
+Q39  group none  visible in traceback: partly, with context: yes
+  added terms: print
+  nDCG@10: bm25_clean 0.666, bm25_context 0.626
+  bm25_clean    71888357 (1)  43900152 (1)  61522079 (1)  55643199 (1)  71324005 (1)
+  bm25_context  71888357 (1)  71324005 (1)  67136061 (1)  75570510 (1)  62929970 (1)
+  bm25_raw      52193263 (1)  76085693 (1)  75109854 (0)  47234130 (1)  71324005 (1)
+  dense_raw     46317349 (0)  55806195 (0)  50690650 (0)  47006932 (0)  71840669 (1)
+
+Q40  group none  visible in traceback: yes, with context: yes
+  added terms: print map split
+  nDCG@10: bm25_clean 1.000, bm25_context 0.940
+  bm25_clean    55799119 (2)  16967654 (2)  68016623 (2)  64654300 (2)  46678729 (2)
+  bm25_context  68016623 (2)  70306201 (2)  51046087 (2)  19964857 (2)  23587094 (2)
+  bm25_raw      61283957 (0)  64039737 (0)  41322617 (0)  48896403 (0)  30147319 (0)
+  dense_raw     66563778 (0)  66543474 (0)  28962801 (0)  7311466 (0)  61283957 (0)
+
