@@ -29,14 +29,14 @@ Q_DIR, A_DIR = DATA / "questions", DATA / "answers"
 THREADS = DATA / "threads.parquet"
 
 # Known canonical threads that are likely grade-2 results but may not contain a
-# traceback (e.g. "Why does list.sort() return None?"). Always included.
+# traceback (e.g. the list.sort() thread for Q2). Always included.
 CANONICAL_IDS = [
-    7301110,   # Why does "return list.sort()" return None, not the list?
-    5466618,   # 'too many values to unpack', iterating over a dict
-    48595277,  # Pandas read_csv doesn't work on csv file in Python 3 (UTF-16)
-    19306963,  # How to split two values by commas
-    56815086,  # Pandas groupby is giving KeyError even when the key exists
-    44723844,  # Mess with multiple versions of pip to install numpy
+    7301110,   # canonical thread for Q2
+    5466618,   # canonical thread for Q5
+    48595277,  # canonical thread for Q3
+    19306963,  # canonical thread for Q6
+    56815086,  # canonical thread for Q7
+    44723844,  # canonical thread for Q10
 ]
 
 PYTHON_TAG = r"\|python[^|]*\|"                       # |python|, |python-3.x|, ...

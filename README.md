@@ -24,6 +24,7 @@ Relevance is graded:
 | `queries/cause_visibility.csv` | Per query, whether the cause is visible in the traceback alone and with the context (yes, partly, or no). |
 | `qrels/` | Relevance judgments in TREC qrels format. |
 | `runs/` | Ranked results from each system in TREC run format. |
+| `results/` | Saved output of the evaluation and analysis scripts on `qrels/final.qrels`. |
 | `src/` | Collection filtering, indexing, query processing, retrieval, and evaluation code. |
 | `data/` | Local only: the filtered collection, indexes, and judging files. Ignored by git. |
 
