@@ -46,7 +46,7 @@ Different library or setting, same cause: if the cause and the fix carry over (f
 
 Old versions: a Python 2 or old-pandas thread is fine if the cause and fix still apply today. If its only fix needs the old version (for example, a Python 2-only call or df.append), it's a 1.
 
-Thread unavailable: if the page is deleted or won't load, leave the grade empty and write "unavailable" in the notes.
+Deleted threads: if the live page is deleted, grade it from its copy in the collection (data/threads.parquet), since that is the text the systems searched.
 
 ## Shared queries
 
@@ -58,4 +58,4 @@ Grade in your own copy of the sheet, never in data/judging/judging_sheet.csv, wh
 
 Grades are whole numbers only: 0, 1, or 2.
 
-Use the notes column for anything worth discussing later, like "unsure", "covers two causes", or "unavailable".
+Use the notes column for anything worth discussing later, like "unsure", "covers two causes", or "deleted, graded from collection".
