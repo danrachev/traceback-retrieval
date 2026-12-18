@@ -46,6 +46,7 @@ Install the requirements with Python 3.13 (`pip install -r requirements.txt`), t
 13. `python src/visibility.py <qrels file>`
 14. `python src/pool_analysis.py <qrels file>`
 15. `python src/failures.py <qrels file>`
+16. `python src/tune_weights.py <qrels file>`
 
 `data/` ends up at about 2.5 GB: the yearly question and answer files (about 700 MB), `threads.parquet` and the BM25 index (about 690 MB each), and the dense embeddings (625 MB).
 
